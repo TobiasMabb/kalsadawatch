@@ -1,0 +1,53 @@
+:root {
+	--asphalt: #1c252d;
+	--asphalt-2: #2b3742;
+	--paper: #f6f6f3;
+	--line: #d9dbd6;
+	--ink: #161c22;
+	--muted: #55606a;
+	--amber: #f2b705; /* road-paint amber: the single brand accent */
+	--ok: #1d7a4a;
+	--warn: #a85a00;
+	--bad: #b3261e;
+	color-scheme: light dark;
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+	line-height: 1.45;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--paper: #12181d;
+		--line: #33404b;
+		--ink: #eef0ee;
+		--muted: #a2adb6;
+		--ok: #5fd59a;
+		--warn: #ffb454;
+		--bad: #ff8a80;
+	}
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+main { max-width: 34rem; margin: 0 auto; padding: 1rem 1rem 6rem; }
+h1 { font-size: 1.6rem; line-height: 1.15; margin: 0 0 .5rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+p { margin: .4rem 0; }
+a { color: inherit; }
+.muted { color: var(--muted); }
+.btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+	min-height: 56px; min-width: 44px; padding: 0 1.25rem; border: 0; border-radius: 14px;
+	background: var(--amber); color: #1c252d; font: inherit; font-weight: 700; cursor: pointer;
+	text-decoration: none;
+}
+.btn.secondary { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+.btn:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 600;
+	background: var(--asphalt); color: #fff; }
+.card { border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1rem; margin: .75rem 0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .9rem; margin: 0; }
+dt { color: var(--muted); }
+dd { margin: 0; word-break: break-word; }
+.ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+img.preview { max-width: 100%; border-radius: 12px; display: block; margin: .5rem 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
